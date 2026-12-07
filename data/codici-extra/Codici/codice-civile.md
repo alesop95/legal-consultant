@@ -1424,7 +1424,11 @@ Divieto d'adozione di figli ((...)). I figli ((...)) non possono essere adottati
 
 ### Art. 294. (Pluralita' di adottati o di adottanti)
 
-((E' ammessa l'adozione di piu' persone, anche con atti successivi)). Nessuno puo' essere adottato da piu' d'una persona, salvo che i due adottanti siano marito e moglie.
+E' ammessa l'adozione di piu' persone, anche con atti successivi. Nessuno puo' essere adottato da piu' d'una persona, salvo che i due adottanti siano marito e moglie. ((355))
+
+
+
+AGGIORNAMENTO (355) La Corte Costituzionale con sentenza 7 ottobre - 12 novembre 2026, n. 195 (in G.U. 1ª s.s. 18/11/2026, n. 46) ha dichiarato "l'illegittimita' costituzionale dell'art. 294, secondo comma, del codice civile, nella parte in cui non prevede che anche i componenti di un'unione civile possano adottare la medesima persona".
 
 ### Art. 295. (Adozione da parte del tutore)
 
@@ -1444,7 +1448,7 @@ L'adozione produce i suoi effetti dalla data del decreto che la pronunzia. Finch
 
 ### Art. 299. 
 
-Cognome dell'adottato. L'adottato assume il cognome dell'adottante e lo antepone al proprio. ((325)) Nel caso in cui la filiazione sia stata accertata o riconosciuta successivamente all'adozione si applica il primo comma. Il figlio naturale che sia stato riconosciuto dai propri genitori e sia successivamente adottato, assume il cognome dell'adottante. (263) (317) Se l'adozione e' compiuta da coniugi, l'adottato assume il cognome del marito. Se l'adozione e' compiuta da una donna maritata, l'adottato, che non sia figlio del marito, assume il cognome della famiglia di lei. (263)
+Cognome dell'adottato. L'adottato assume il cognome dell'adottante e lo antepone al proprio. ((325)) Nel caso in cui la filiazione sia stata accertata o riconosciuta successivamente all'adozione si applica il primo comma. Se l'adozione e' compiuta da coniugi, l'adottato assume il cognome del marito. (263) (317) Se l'adozione e' compiuta da una donna maritata, l'adottato, che non sia figlio del marito, assume il cognome della famiglia di lei. (263)
 
 
 
@@ -7764,7 +7768,7 @@ Se l'appalto ha per oggetto prestazioni continuative o periodiche di servizi, si
 
 ### Art. 1677-bis. (( (Prestazione di piu' servizi riguardanti il trasferimento di cose)
 
-)) ((Se l'appalto ha per oggetto, congiuntamente, la prestazione di due o piu' servizi di logistica relativi alle attivita' di ricezione, trasformazione, deposito, custodia, spedizione, trasferimento e distribuzione di beni di un altro soggetto, alle attivita' di trasferimento di cose da un luogo a un altro si applicano le norme relative al contratto di trasporto, in quanto compatibili)).
+)). ((Se l'appalto ha per oggetto la prestazione di servizi di logistica relativi alle attivita' di ricezione, trasformazione, deposito, custodia, spedizione, trasferimento e distribuzione di beni di un altro soggetto, alle attivita' di trasferimento di cose da un luogo a un altro si applicano in ogni caso le norme relative al contratto di trasporto)).
 
 ### Art. 1678. (Nozione)
 
@@ -12717,6 +12721,10 @@ Chiunque offre o promette denaro o altra utilita' non dovuti agli amministratori
 ### Art. 2635-ter. (( (Pene accessorie)
 
 )) ((La condanna per il reato di cui all'articolo 2635, primo comma, importa in ogni caso l'interdizione temporanea dagli uffici direttivi delle persone giuridiche e delle imprese di cui all'articolo 32-bis del codice penale nei confronti di chi sia gia' stato condannato per il medesimo reato o per quello di cui all'articolo 2635-bis, secondo comma.))
+
+### Art. 2635-quater. (( (Disposizioni patrimoniali)
+
+)). ((In deroga a quanto previsto dall'articolo 2641, terzo comma, nel caso di condanna per i delitti previsti dagli articoli 2635 e 2635-bis, e' comunque ordinata la confisca anche nelle ipotesi previste dall'articolo 240, primo comma, del codice penale.))
 
 ### Art. 2636. (( (Illecita influenza sull'assemblea)
 

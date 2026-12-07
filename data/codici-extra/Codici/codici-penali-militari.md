@@ -1010,11 +1010,13 @@ Il militare, che offende l'onore o il decoro di altro militare presente, e' puni
 
 ### Art. 227. (Diffamazione)
 
-Il militare, che, fuori dei casi indicati nell'articolo precedente, comunicando con piu' persone, offende la reputazione di altro militare, e' punito, se il fatto non costituisce un piu' grave reato, con la reclusione militare fino a sei mesi. Se l'offesa consiste nell'attribuzione di un fatto determinato, o e' recata per mezzo della stampa o con qualsiasi altro mezzo di pubblicita', ovvero in atto pubblico, la pena e' della reclusione militare da sei mesi a tre anni. Se l'offesa e' recata a un corpo militare, ovvero a un ente amministrativo o giudiziario militare, le pene sono aumentate. ((49))
+Il militare, che, fuori dei casi indicati nell'articolo precedente, comunicando con piu' persone, offende la reputazione di altro militare, e' punito, se il fatto non costituisce un piu' grave reato, con la reclusione militare fino a sei mesi. ((56)) Se l'offesa consiste nell'attribuzione di un fatto determinato, o e' recata per mezzo della stampa o con qualsiasi altro mezzo di pubblicita', ovvero in atto pubblico, la pena e' della reclusione militare da sei mesi a tre anni. ((56)) Se l'offesa e' recata a un corpo militare, ovvero a un ente amministrativo o giudiziario militare, le pene sono aumentate. ((56)) (49)
 
 
 
 AGGIORNAMENTO (49) La Corte Costituzionale con sentenza 19-29 ottobre 2009, n. 273 (in G.U. 1a s.s. 4/11/2009, n. 44) ha dichiarato: - l'illegittimita' costituzionale del presente articolo nella parte in cui non prevede l'applicabilita' anche al delitto di diffamazione militare dell'art. 596, terzo comma, numero 1), e quarto comma, del codice penale; - ai sensi dell'art. 27 della legge 11 marzo 1953, n. 87, l'illegittimita' costituzionale del presente articolo nella parte in cui non prevede l'applicabilita' anche al delitto di diffamazione militare dell'art. 596, terzo comma, numero 2), e quarto comma, del codice penale.
+
+AGGIORNAMENTO (56) La Corte Costituzionale con sentenza 10 giugno - 3 novembre 2026, n. 181 (in G.U. 1ª s.s. 4/11/2026, n. 44) ha dichiarato l'illegittimita' costituzionale dell'art. 227, primo e secondo comma, del codice penale militare di pace e in via consequenziale, ai sensi dell'art. 27 della legge 11 marzo 1953, n. 87 (Norme sulla costituzione e sul funzionamento della Corte costituzionale), dell'art. 227, terzo comma del medesimo codice penale militare di pace.
 
 ### Art. 228. (Ritorsione. Provocazione)
 
