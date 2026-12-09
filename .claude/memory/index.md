@@ -6,7 +6,7 @@
 
 ```
 Branch attivo:         main
-Commit di riferimento: bae3b34 (feature auto-update + ri-ancoraggio schede, confermato committato
+Commit di riferimento: 828e7a4 (feature auto-update + ri-ancoraggio schede, confermato committato
                         e pushato, verificato su git log e origin/main)
 Data snapshot:         2026-07-06
 ```

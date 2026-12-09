@@ -1,5 +1,5 @@
 ---
-generated-from-commit: 1e4c79b
+generated-from-commit: 853be26
 generated-from-branch: main
 generated-date: 2026-06-25
 covers-paths:
@@ -14,7 +14,7 @@ covers-paths:
   - scripts/check_completezza.py
   - .mcp.json
   - prompts/**
-last-verified-commit: bae3b34
+last-verified-commit: 828e7a4
 stato: in lavorazione
 ---
 

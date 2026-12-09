@@ -1,10 +1,10 @@
 ---
-generated-from-commit: 1e4c79b
+generated-from-commit: 853be26
 generated-from-branch: main
 generated-date: 2026-06-25
 covers-paths:
   - tests/**
-last-verified-commit: f7a4da9
+last-verified-commit: f153c7f
 ---
 
 # Test di sviluppo

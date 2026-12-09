@@ -1,10 +1,10 @@
 ---
-generated-from-commit: 1e4c79b
+generated-from-commit: 853be26
 generated-from-branch: main
 generated-date: 2026-06-25
 covers-paths:
   - src/legal_consultant/**
-last-verified-commit: 69b154e
+last-verified-commit: 17b0a06
 ---
 
 # Design e sicurezza applicativa
