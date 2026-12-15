@@ -86,6 +86,7 @@ def reindex_paths(
     corpus_root: str | Path,
     changed: list[str],
     deleted: list[str],
+    saltati: list[str] | None = None,
 ) -> int:
     """Reindicizzazione incrementale (upsert per path): rimuove dall'indice i path
     cancellati, e per ogni path cambiato cancella le righe vecchie e reinserisce i
@@ -101,7 +102,14 @@ def reindex_paths(
         fts.delete_path(conn, rel)
         if not os.path.isfile(long_path(f)):
             continue
-        n_chunks += fts.insert_act(conn, parse_act(f, corpus_root))
+        try:
+            parsed = parse_act(f, corpus_root)
+        except Exception as exc:  # un atto illeggibile non deve fermare gli altri
+            print(f"atto saltato, non leggibile: {rel} ({type(exc).__name__}: {exc})")
+            if saltati is not None:
+                saltati.append(rel)
+            continue
+        n_chunks += fts.insert_act(conn, parsed)
     conn.commit()
     return n_chunks
 
