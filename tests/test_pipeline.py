@@ -168,3 +168,40 @@ def test_state_roundtrip(tmp_path):
     back = update.read_state(sp)
     assert back["corpus_commit"] == "abc1234"
     assert back["reindicizzato_il"]  # timestamp presente
+
+
+def test_frontmatter_con_carattere_di_controllo_si_legge(tmp_path):
+    # Un atto scaricato da Normattiva con un carattere C1 (U+009B) nel titolo fermava l'intera
+    # reindicizzazione del supplemento: yaml rifiuta i caratteri di controllo.
+    d = tmp_path / "Supplemento"
+    d.mkdir()
+    f = d / "atto.md"
+    f.write_text(
+        '---\ntipo: "LEGGE"\nnumero: "1"\ndata: "2026-01-01"\n'
+        'titolo: "Titolo con\u009b controllo"\nurn: "urn:nir:stato:legge:2026-01-01;1"\n'
+        "vigente: true\n---\n\nArt. 1\n\nTesto.\n",
+        encoding="utf-8",
+    )
+    p = parse_act(f, tmp_path)
+    assert p.act.titolo == "Titolo con controllo"
+    assert p.act.urn == "urn:nir:stato:legge:2026-01-01;1"
+
+
+def test_reindex_salta_il_file_illeggibile_e_prosegue(tmp_path):
+    conn = fts.connect(":memory:")
+    if not fts.fts5_available(conn):
+        pytest.skip("FTS5 non disponibile in questo build di SQLite")
+    fts.init_db(conn)
+    (tmp_path / "S").mkdir()
+    rotto = tmp_path / "S" / "rotto.md"
+    rotto.write_text("---\ntitolo: [non chiuso\n---\n\nArt. 1\n\nX.\n", encoding="utf-8")
+    buono = tmp_path / "S" / "buono.md"
+    buono.write_text(
+        '---\ntipo: "LEGGE"\nurn: "urn:x"\nvigente: true\n---\n\nArt. 1\n\nTesto.\n',
+        encoding="utf-8",
+    )
+    saltati: list[str] = []
+    n = update.reindex_paths(conn, tmp_path, ["S/rotto.md", "S/buono.md"], [], saltati=saltati)
+    assert n >= 1
+    assert saltati == ["S/rotto.md"]
+    assert fts.get_act(conn, path="S/buono.md")

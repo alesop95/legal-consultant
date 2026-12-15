@@ -52,6 +52,10 @@ _ALLEGATO_RE = re.compile(
 # il campo `vigente` risulta True anche per questi atti, quindi non è affidabile per
 # escluderli: l'appartenenza a questa collezione è il segnale corretto, e qui declassa
 # l'atto a non vigente.
+# Caratteri di controllo C0 (tranne tab, a capo e ritorno) e C1: yaml li rifiuta, e un solo
+# atto di Normattiva che ne contenga uno nel titolo fermava l'intera reindicizzazione.
+_CONTROLLO = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]")
+
 _ABROGATI_COLLECTION = "Atti normativi abrogati (in originale)"
 
 
@@ -87,7 +91,8 @@ class ParsedAct:
 
 def parse_act(file_path: Path, corpus_root: Path) -> ParsedAct:
     """Parsa un file .md del corpus in metadati + chunk per articolo."""
-    post = frontmatter.load(long_path(file_path))
+    testo = Path(long_path(file_path)).read_text(encoding="utf-8")
+    post = frontmatter.loads(_CONTROLLO.sub("", testo))
     meta = post.metadata
     rel = file_path.resolve().relative_to(corpus_root.resolve()).as_posix()
     collezione = rel.split("/", 1)[0]
