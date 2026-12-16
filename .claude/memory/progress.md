@@ -2,6 +2,12 @@
 
 > Append-only, in ordine cronologico inverso (la voce più recente in alto). Ogni passo significativo di codice e ogni intervento manuale rilevante lascia una voce con data, file toccati, motivo e commit di riferimento. Qui confluisce anche il log di riconciliazione dei documenti `.docx`, con il nome del documento sorgente e l'esito, così la data di allineamento sopravvive a un clone.
 
+## 2026-12-16 - Allineamento al template b50cbe8
+
+Passata di `allinea-dal-template.py` contro la testa del template (letta dal commit, non dall'albero di lavoro del template, dove un'altra sessione ha lavoro aperto): 60 file aggiornati da versioni storiche intatte, 10 nuovi, 3 fusi a tre vie, 1 rimosso perché tolto dal template. Fra i nuovi: il presidio dei segreti nel pre-commit, `presidio-segreti.py`, `riscrittura-storia.py`, il pacchetto documento-stampa e le correzioni di fix-typography che leggono soltanto i file visibili a git. Due conflitti comuni a tutti i progetti risolti e registrati con `--risolto`: `allinea-tutti.ps1` portato alla testa (la copia locale differiva solo per un esempio di prova riscritto dalla sanatura della storia e non leggeva le radici dal file della macchina), e `AGENTS.md` rigenerato con `codex-parita.py`. Dopo la passata: zero conflitti; resta da fare il gate dei pacchetti, perché il censimento segnala scelte mai registrate.
+
+**Template:** nessuna
+
 ## 2026-12-15 sera - Debito tipografico chiuso: i controlli leggono solo ciò che si pubblica
 
 `chiudi` si fermava su `fix-accents`, `fix-dashes` e `fix-missing-accents` anche sullo stato committato. La causa non era il progetto: i due strumenti sugli accenti percorrevano anche il corpus scaricato in `data/italia-corpus`, ignorato da git, 290.887 file di testo normativo verbatim con oltre quattro milioni di forme da «correggere» che nessun commit conterrà. Corretti alla fonte nel template (vista di git come già in `fix-dashes`, e lettura di `tools/accents-exclude.txt` anche in `fix-missing-accents`, con due prove in `test-tipografia.py` che falliscono sulle versioni precedenti) e copiati qui. Dichiarate le esclusioni dei testi che sono dato e non prosa: `data/codici-extra/` e `tests/fixtures/` per gli accenti, `parser.py`, `test_pipeline.py` e `tests/fixtures/` per i trattini, perché il trattino lungo delle rubriche di Normattiva è ciò che il parser riconosce. Il resto, prosa di memoria, documentazione, commenti e messaggi a video, è stato corretto con gli strumenti: 15 file. Prove 32 verdi.

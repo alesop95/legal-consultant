@@ -258,9 +258,10 @@
     {
       "id": "avvio",
       "nome": "Comandi di avvio e cassetta fra sessioni",
-      "claude": "claude-account<N> con Avvia-Claude.ps1",
-      "codex": "codex-account<N> con Avvia-Codex.ps1",
-      "wrapper": false,
+      "claude": "claude-account<N> con Avvia-Claude.ps1; iscrizione alla cassetta anche fuori dal comando di avvio con posta-hook.py dagli hook SessionStart e SessionEnd di account, installati da Installa-Claude.ps1",
+      "codex": "codex-account<N> con Avvia-Codex.ps1; iscrizione alla cassetta anche fuori dal comando di avvio con posta-hook.py chiamato da codex-ponte.py all'apertura",
+      "wrapper": true,
+      "limite": "In Codex il congedo non passa da SessionEnd, che richiederebbe di riapprovare gli hook in ogni progetto: la voce si chiude quando il processo codex termina, riconosciuto dalla pulizia della cassetta, o con la scopa per eta'. Una sessione Codex nell'estensione di VS Code condivide un processo di lunga durata, quindi la sua voce puo' restare fino alla chiusura dell'estensione.",
       "prova_claude": [
         "python",
         ".claude/templates/tools/test-parita.py",
@@ -292,6 +293,61 @@
         "strumenti-condivisi",
         "codex"
       ]
+    },
+    {
+      "id": "anonymization-eccezioni",
+      "nome": "Eccezioni puntuali e riepilogo del controllo locale",
+      "claude": "CLI Python condivisa, stessi dati e controlli locali senza dipendenza dal client",
+      "codex": "La stessa CLI Python e le stesse fixture isolate",
+      "wrapper": false,
+      "prova_claude": [
+        "python",
+        ".claude/templates/anonymization/tools/test_eccezioni.py"
+      ],
+      "prova_codex": [
+        "python",
+        ".claude/templates/anonymization/tools/test_eccezioni.py"
+      ]
+    },
+    {
+      "id": "tipografia-temporanei",
+      "nome": "Prove tipografiche isolate e protezione dei modelli",
+      "claude": "CLI Python condivisa, stessi dati e controlli locali senza dipendenza dal client",
+      "codex": "La stessa CLI Python e le stesse fixture isolate",
+      "wrapper": false,
+      "prova_claude": [
+        "python",
+        ".claude/templates/fix-typography/tools/test-tipografia.py"
+      ],
+      "prova_codex": [
+        "python",
+        ".claude/templates/fix-typography/tools/test-tipografia.py"
+      ]
+    },
+    {
+      "id": "risoluzioni-pacchetti",
+      "nome": "Risoluzioni dopo il perimetro completo delle istanze",
+      "claude": "CLI Python condivisa, stessi dati e controlli locali senza dipendenza dal client",
+      "codex": "La stessa CLI Python e le stesse fixture isolate",
+      "wrapper": false,
+      "prova_claude": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        ".claude/templates/tools/tests/test_package_instances.py"
+      ],
+      "prova_codex": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        ".claude/templates/tools/tests/test_package_instances.py"
+      ]
     }
   ],
   "copertura_speciale": {
@@ -321,6 +377,7 @@
     ".claude/templates/agenti-terminale/tools/Installa-Comandi.ps1": "avvio",
     ".claude/templates/agenti-terminale/tools/Posta-Sessioni.ps1": "avvio",
     ".claude/templates/agenti-terminale/tools/posta-sessioni.py": "avvio",
+    ".claude/templates/agenti-terminale/tools/posta-hook.py": "avvio",
     ".claude/templates/agenti-terminale/tools/Installa-Agenti.ps1": "installazione",
     ".claude/templates/agenti-terminale/tools/Installa-Claude.ps1": "installazione",
     ".claude/templates/agenti-terminale/tools/Installa-Codex.ps1": "installazione",
@@ -362,12 +419,15 @@
     ".claude/templates/tools/lint-md-tables.py",
     ".claude/templates/tools/lint-strumenti.py",
     ".claude/templates/tools/misura-istruzioni.py",
+    ".claude/templates/tools/presidio-segreti.py",
     ".claude/templates/tools/render-diagrams.mjs",
     ".claude/templates/tools/retro-segnali.py",
     ".claude/templates/tools/riferimento.py",
     ".claude/templates/tools/rigenera_sicuro.py",
+    ".claude/templates/tools/riscrittura-storia.py",
     ".claude/templates/tools/stato-template.py",
     ".claude/templates/tools/stato-vulnerabilita.py",
+    ".claude/templates/tools/tema_progetto.py",
     ".claude/templates/tools/test-agenti-terminale.py",
     ".claude/templates/tools/test-documenti-personali.py",
     ".claude/templates/tools/test-identita-personali.py",
