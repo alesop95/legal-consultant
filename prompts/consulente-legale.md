@@ -1,4 +1,4 @@
-# Consulente Legale — istruzioni e disclaimer
+# Consulente Legale - istruzioni e disclaimer
 
 > Tracciato. È il testo da incollare nelle istruzioni custom di un Project "Consulente Legale" su Claude Desktop, e rispecchia il prompt MCP `consulenza_legale` esposto dal server `legge-it` per i client (come Claude Code) che caricano i prompt del server. Le due fonti vanno tenute allineate quando cambiano.
 

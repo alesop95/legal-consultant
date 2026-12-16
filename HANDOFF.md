@@ -1,6 +1,6 @@
-# Consulente Legale — Handoff iniziale per l'implementazione
+# Consulente Legale - Handoff iniziale per l'implementazione
 
-> Documento di consegna per avviare lo sviluppo. **Versione 2.0** — 2026-06-25. Obiettivo: un assistente legale personale e aziendale, **sempre aggiornato** sulla normativa italiana, realizzato come **MCP server locale** interrogato da **Claude Desktop** (piano Team — nessun costo API), con retrieval **interamente locale**.
+> Documento di consegna per avviare lo sviluppo. **Versione 2.0** - 2026-06-25. Obiettivo: un assistente legale personale e aziendale, **sempre aggiornato** sulla normativa italiana, realizzato come **MCP server locale** interrogato da **Claude Desktop** (piano Team - nessun costo API), con retrieval **interamente locale**.
 
 ---
 
@@ -32,7 +32,7 @@ Limiti da tenere presenti: meno controllo sul prompt di sistema (compensato dall
 
 ---
 
-## 3. Fonte dati — `italia-corpus`
+## 3. Fonte dati - `italia-corpus`
 [github.com/ahmeabd/italia-corpus](https://github.com/ahmeabd/italia-corpus)
 
 > ⚠️ **Aggiornamento del 2026-07-30, che corregge questa sezione.** La dichiarazione di completezza riportata qui sotto è quella del dataset, e un audit sistematico l'ha smentita: le 23 collezioni sono i pacchetti preconfezionati che Normattiva espone, e fra essi non c'è la legge ordinaria. Mancavano 9.310 leggi non abrogate su 13.730, 1.584 decreti-legge vigenti su 1.636 e la Costituzione. I >280.000 atti sono file, non norme distinte: gli atti distinti per URN sono 190.594. Le classi mancanti sono ora recuperate dall'API Open Data di Normattiva. Misura e diagnosi in `docs/audit-completezza-corpus.md`, correzione e architettura in `docs/completamento-corpus.md`.
@@ -132,7 +132,7 @@ Due percorsi restano fuori dal diagramma perché operativi, non conversazionali:
 ## 5. Decisioni tecniche chiave
 
 ### 5.1 Retrieval: BM25 / full-text (no GPU)
-- **Indice:** **SQLite FTS5** (incluso in Python, zero dipendenze esterne, BM25 nativo) — oppure `bm25s`/Tantivy se servirà più performance. SQLite FTS5 è la scelta di partenza: semplice, on-disk, ranking BM25 integrato.
+- **Indice:** **SQLite FTS5** (incluso in Python, zero dipendenze esterne, BM25 nativo) - oppure `bm25s`/Tantivy se servirà più performance. SQLite FTS5 è la scelta di partenza: semplice, on-disk, ranking BM25 integrato.
 - Tokenizzazione: `unicode61` con `remove_diacritics`; valutare una lista di stopword italiane e la gestione di abbreviazioni giuridiche (art., c.c., d.lgs., ecc.).
 - **Niente embedding/GPU per l'MVP.** Il match lessicale è forte nel legale (numeri di articolo, nomi di leggi, termini tecnici). Embedding semantico leggero CPU (`multilingual-e5-small`, ONNX quantizzato) → solo in Fase 4 se il recall lessicale risulta insufficiente, per una ricerca ibrida.
 
@@ -140,14 +140,14 @@ Due percorsi restano fuori dal diagramma perché operativi, non conversazionali:
 - **Granularità per articolo** (o comma per articoli lunghi): il chunk mappa 1:1 a un riferimento citabile.
 - Metadati per chunk (colonne dell'indice): `urn`, `tipo_atto`, `numero`, `data`, `titolo_atto`, `articolo`, `vigente`, `path_file`. Servono per filtri e citazioni.
 
-### 5.3 MCP server — strumenti esposti
+### 5.3 MCP server - strumenti esposti
 Implementare con l'SDK ufficiale **`mcp`** (FastMCP), transport **stdio** (per Claude Desktop). Tool proposti:
 
 | Tool | Input | Output |
 |---|---|---|
 | `cerca_normativa` | `query`, `solo_vigenti=True`, `limit=8` | lista di estratti con `urn`, `atto`, `articolo`, `testo`, `score` |
 | `leggi_atto` | `urn` (o `path`), `articolo?` | testo completo dell'atto o dell'articolo + metadati |
-| `info_corpus` | — | data ultimo aggiornamento, n. atti indicizzati, ultimo commit |
+| `info_corpus` | - | data ultimo aggiornamento, n. atti indicizzati, ultimo commit |
 
 Le **descrizioni dei tool** devono guidare Claude a citare sempre articolo + atto e a usare `cerca_normativa` prima di rispondere su questioni normative.
 
@@ -199,26 +199,26 @@ legal-consultant/
 
 ## 7. Roadmap a fasi
 
-**Fase 0 — Setup (½ giorno)**
+**Fase 0 - Setup (½ giorno)**
 - Init repo, `pyproject.toml` (uv), submodule `italia-corpus`, struttura cartelle.
 
-**Fase 1 — Ingestion & indice FTS5 (1–2 giorni)**
+**Fase 1 - Ingestion & indice FTS5 (1-2 giorni)**
 - Verificare lo schema YAML reale del corpus.
 - Parser MD+YAML → chunk per articolo con metadati.
 - Costruire l'indice SQLite FTS5; `bootstrap_index.py` sull'intero corpus.
 - Verifica: query di test restituiscono gli articoli pertinenti con buon ranking.
 
-**Fase 2 — MCP server (1–2 giorni)**
+**Fase 2 - MCP server (1-2 giorni)**
 - FastMCP con `cerca_normativa`, `leggi_atto`, `info_corpus`; transport stdio.
 - Descrizioni dei tool orientate alla citazione.
 - Registrazione in `claude_desktop_config.json`; test end-to-end in Claude Desktop.
 - Creazione del Project "Consulente Legale" con istruzioni + disclaimer.
 
-**Fase 3 — Aggiornamento automatico (½–1 giorno)**
+**Fase 3 - Aggiornamento automatico (½-1 giorno)**
 - `update_corpus.py` (pull + diff + reindex incrementale) + Windows Task Scheduler giornaliero.
 - Tool `info_corpus` per mostrare data/commit dell'ultimo aggiornamento.
 
-**Fase 4+ — Estensioni (a seguire)**
+**Fase 4+ - Estensioni (a seguire)**
 - Ricerca ibrida con embedding leggero CPU (`multilingual-e5-small` ONNX) se serve recall semantico; reranking. Diritto UE (EUR-Lex). Anonimizzazione opzionale. Valutazione di un'app/API custom in alternativa, riusando ingest+index come libreria.
 
 ---

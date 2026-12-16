@@ -1,7 +1,7 @@
-"""Query rapida sull'indice FTS5 — sanità e uso manuale.
+"""Query rapida sull'indice FTS5 - sanità e uso manuale.
 
 Uso:
-    uv run python scripts/query.py "responsabilita amministrativa" 5
+    uv run python scripts/query.py "responsabilità amministrativa" 5
 
 È anche il precursore del tool `cerca_normativa` del server MCP (Fase 2).
 """
@@ -33,7 +33,7 @@ def main() -> int:
 
     for r in rows:
         art = f"art. {r['articolo']}" if r["articolo"] else "(preambolo)"
-        print(f"[{r['score']:.2f}] {r['tipo']} n.{r['numero']} {r['data']} — {art}")
+        print(f"[{r['score']:.2f}] {r['tipo']} n.{r['numero']} {r['data']} - {art}")
         print(f"    {r['titolo']}")
         if r["rubrica"]:
             print(f"    rubrica: {r['rubrica']}")

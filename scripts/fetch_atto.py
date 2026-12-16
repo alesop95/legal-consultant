@@ -50,7 +50,7 @@ def main(argv: list[str] | None = None) -> int:
         gia = fts.get_act(conn, urn=urn)
         if gia and not args.forza:
             print(f"Già indicizzato: {urn}")
-            print(f"  {gia[0]['tipo']} n. {gia[0]['numero']} del {gia[0]['data']} — "
+            print(f"  {gia[0]['tipo']} n. {gia[0]['numero']} del {gia[0]['data']} - "
                   f"{len(gia)} chunk, collezione '{gia[0]['collezione']}'")
             print("  Usa --forza per riscaricarlo alla vigenza odierna.")
             return 0
@@ -72,7 +72,7 @@ def main(argv: list[str] | None = None) -> int:
         n = update.reindex_paths(conn, SUPPL_CORPUS_PATH, scritti, [])
         righe = fts.get_act(conn, urn=urn)
         articoli = sorted({r["articolo"] for r in righe if r["articolo"]})
-        print(f"Indicizzato: {scritti[0]} — {n} chunk, {len(articoli)} articoli.")
+        print(f"Indicizzato: {scritti[0]} - {n} chunk, {len(articoli)} articoli.")
         if righe:
             print(f"  {righe[0]['titolo'][:100]}")
 

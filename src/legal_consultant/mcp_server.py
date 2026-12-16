@@ -70,7 +70,7 @@ def _index_missing_msg() -> dict:
 
 @mcp.tool()
 def cerca_normativa(query: str, solo_vigenti: bool = True, limit: int = 8) -> list[dict]:
-    """Cerca nella legislazione italiana e restituisce gli estratti normativi piu
+    """Cerca nella legislazione italiana e restituisce gli estratti normativi più
     pertinenti (ranking BM25). USA SEMPRE questo strumento prima di rispondere a una
     domanda di diritto italiano: non rispondere a memoria. Ogni risultato porta `urn`,
     `atto`, `articolo` e un `estratto`: cita sempre atto e articolo nella risposta.

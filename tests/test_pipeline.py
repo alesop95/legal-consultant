@@ -62,7 +62,7 @@ def test_filtro_solo_vigenti():
 def test_get_act_per_urn_e_articolo():
     conn = _build_index()
     urn = "urn:nir:stato:decreto.legislativo:2016-08-26;174"
-    # Atto intero: piu chunk, in ordine di inserimento (preambolo prima degli articoli).
+    # Atto intero: più chunk, in ordine di inserimento (preambolo prima degli articoli).
     rows = fts.get_act(conn, urn=urn)
     assert rows, "atto non trovato per urn"
     assert all(r["urn"] == urn for r in rows)

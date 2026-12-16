@@ -8,3 +8,6 @@
 .claude/skills/humanizer/SKILL.md # skill di terze parti che cerca i segni della scrittura automatica: contiene il trattino en COME DATO, cioe' come il carattere che istruisce a cercare, e normalizzarlo la renderebbe cieca proprio su quel segno
 .claude/settings.local.json # il carattere compare dentro una regola di permesso registrata, cioe' dentro il testo di un comando gia' autorizzato: riscriverlo cambierebbe la regola invece di correggere della prosa
 tools/costruisci-timeline.py # pacchetto timeline-progetto: le sue espressioni regolari riconoscono i titoli con il trattino lungo [-–] apposta, e normalizzarle renderebbe invisibili le voci scritte con quel segno (osservato il 2026-10-16)
+src/legal_consultant/ingest/parser.py # l'espressione regolare delle rubriche riconosce il trattino lungo come separatore di Normattiva ([—–-]): il carattere e' dato, non punteggiatura, e normalizzarlo ha rotto il parser il 2026-12-15
+tests/test_pipeline.py # le stringhe di prova riproducono le rubriche di Normattiva con il trattino lungo, che il parser deve riconoscere
+tests/fixtures/ # estratti verbatim di atti normativi usati dalle prove del parser

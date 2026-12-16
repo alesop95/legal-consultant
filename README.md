@@ -2,7 +2,7 @@
 
 Assistente legale locale per uso privato e aziendale, basato sul corpus della legislazione italiana ([italia-corpus](https://github.com/ahmeabd/italia-corpus)). Realizzato come **MCP server locale** interrogato da **Claude Desktop**.
 
-- **Usa l'abbonamento Claude Team** — il ragionamento lo fa Claude Desktop chiamando i tool dell'MCP server. Nessun costo API pay-as-you-go.
+- **Usa l'abbonamento Claude Team** - il ragionamento lo fa Claude Desktop chiamando i tool dell'MCP server. Nessun costo API pay-as-you-go.
 - **Locale e privacy-first:** corpus, indice e ricerca interamente sulla tua macchina. Solo la conversazione (domanda + estratti restituiti) passa per Claude Desktop.
 - **No GPU:** ricerca **BM25 / full-text** (SQLite FTS5). Indicizzazione veloce.
 - **Sempre aggiornato:** il corpus è un clone locale di italia-corpus, aggiornabile con `git pull` e reindicizzazione incrementale (`scripts/update_corpus.py`).
@@ -71,7 +71,7 @@ Alla prima chiamata di ogni strumento scegliere **Consenti sempre** per non rive
 
 ## Aggiornamento della normativa
 
-L'installazione Windows registra da sé un'attività pianificata (`ConsulenteLegale-Aggiornamento`) che ogni giorno alle 6:00, se il PC è acceso e l'utente ha effettuato l'accesso, aggiorna il corpus e — al più una volta alla settimana — i codici fondamentali, reindicizzando solo ciò che è cambiato. Non richiede alcun intervento manuale né privilegi di amministratore; l'esito di ogni esecuzione si trova in `data/index/auto_update.log`. Se la registrazione automatica fallisse (per esempio per una policy aziendale che limita l'Utilità di pianificazione), l'installer lo segnala ma prosegue comunque: l'aggiornamento va allora lanciato a mano, con lo stesso script che usa l'attività pianificata:
+L'installazione Windows registra da sé un'attività pianificata (`ConsulenteLegale-Aggiornamento`) che ogni giorno alle 6:00, se il PC è acceso e l'utente ha effettuato l'accesso, aggiorna il corpus e - al più una volta alla settimana - i codici fondamentali, reindicizzando solo ciò che è cambiato. Non richiede alcun intervento manuale né privilegi di amministratore; l'esito di ogni esecuzione si trova in `data/index/auto_update.log`. Se la registrazione automatica fallisse (per esempio per una policy aziendale che limita l'Utilità di pianificazione), l'installer lo segnala ma prosegue comunque: l'aggiornamento va allora lanciato a mano, con lo stesso script che usa l'attività pianificata:
 
 ```bash
 uv run python scripts/auto_update.py      # corpus + codici, con la stessa logica dell'attività pianificata
